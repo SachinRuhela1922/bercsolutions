@@ -1,6 +1,7 @@
+"use client";
+
 // src/components/ProductDetail.jsx
 import { useEffect } from 'react';
-import './ProductDetail.css';
 
 const ProductDetail = ({ product, isOpen, onClose }) => {
   useEffect(() => {

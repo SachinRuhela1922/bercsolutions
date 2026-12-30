@@ -1,6 +1,7 @@
+"use client";
+
 import { useState, useEffect, useRef } from 'react';
-import {Link} from 'react-router-dom'
-import './Navbar.css';
+import Link from "next/link";
 import logo from '../assets/logo.png'
 
 const Navbar = () => {
@@ -89,7 +90,7 @@ const Navbar = () => {
         <div className="logo">
           <a href="/">
             <div className="logo-content">
-              <span className="logo-icon"><img src={logo} alt="" className='logo-image' /></span>
+              <span className="logo-icon"><img src={logo.src} alt="" className='logo-image' /></span>
               <span className="logo-text">BERC GROUP</span>
             </div>
           </a>
@@ -103,7 +104,7 @@ const Navbar = () => {
               onMouseEnter={() => item.hasDropdown && handleDropdownEnter(index)}
               onMouseLeave={() => item.hasDropdown && handleDropdownLeave()}
             >
-              <Link to={item.path} className="nav-link">
+              <Link href={item.path} className="nav-link">
                 {item.name}
                 {item.hasDropdown && <span className="dropdown-arrow">▼</span>}
               </Link>
@@ -152,7 +153,7 @@ const Navbar = () => {
                       {item.dropdownItems.map((dropdownItem, idx) => (
                         <Link
                           key={idx}
-                          to={dropdownItem.path}
+                          href={dropdownItem.path}
                           className="mobile-dropdown-link"
                           onClick={() => setIsMenuOpen(false)}
                         >
@@ -163,7 +164,7 @@ const Navbar = () => {
                   </>
                 ) : (
                   <Link
-                    to={item.path}
+                    href={item.path}
                     className="mobile-nav-link"
                     onClick={() => setIsMenuOpen(false)}
                   >

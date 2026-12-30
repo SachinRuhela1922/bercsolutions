@@ -1,7 +1,8 @@
+"use client";
+
 // Footer.js
 import React from 'react';
-import { Link } from 'react-router-dom';
-import './Footer.css';
+import Link from "next/link";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -28,11 +29,11 @@ const Footer = () => {
         <div className="footer-section">
           <h4>Quick Links</h4>
           <ul className="footer-links">
-            <li><Link to="/">Home</Link></li>
-            <li><Link to="/about">About Us</Link></li>
-            <li><Link to="/products">Products</Link></li>
-            <li><Link to="/services">Services</Link></li>
-            <li><Link to="/contact">Contact</Link></li>
+            <li><Link href="/">Home</Link></li>
+            <li><Link href="/about">About Us</Link></li>
+            <li><Link href="/products">Products</Link></li>
+            <li><Link href="/services">Services</Link></li>
+            <li><Link href="/contact">Contact</Link></li>
           </ul>
         </div>
 
@@ -40,12 +41,12 @@ const Footer = () => {
         <div className="footer-section">
           <h4>Our Products</h4>
           <ul className="footer-links">
-            <li><Link to="/products?category=solar-inverters">Solar Inverters</Link></li>
-            <li><Link to="/products?category=solar-panels">Solar Panels</Link></li>
-            <li><Link to="/products?category=battery-storage">Battery Storage</Link></li>
-            <li><Link to="/products?category=generators">Power Generators</Link></li>
-            <li><Link to="/products?category=generators">Stabilizers</Link></li>
-            <li><Link to="/products?category=generators">Transformers</Link></li>
+            <li><Link href="/products?category=solar-inverters">Solar Inverters</Link></li>
+            <li><Link href="/products?category=solar-panels">Solar Panels</Link></li>
+            <li><Link href="/products?category=battery-storage">Battery Storage</Link></li>
+            <li><Link href="/products?category=generators">Power Generators</Link></li>
+            <li><Link href="/products?category=generators">Stabilizers</Link></li>
+            <li><Link href="/products?category=generators">Transformers</Link></li>
           </ul>
         </div>
 
@@ -78,9 +79,9 @@ const Footer = () => {
         <div className="footer-bottom-container">
           <p>&copy; {currentYear} Berc Group. All rights reserved.</p>
           <div className="footer-bottom-links">
-            <Link to="/privacy-policy">Privacy Policy</Link>
-            <Link to="/terms-conditions">Terms & Conditions</Link>
-            <Link to="/sitemap">Sitemap</Link>
+            <Link href="/privacy-policy">Privacy Policy</Link>
+            <Link href="/terms-conditions">Terms & Conditions</Link>
+            <Link href="/sitemap">Sitemap</Link>
           </div>
         </div>
       </div>

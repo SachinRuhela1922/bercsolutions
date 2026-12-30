@@ -1,16 +1,19 @@
+"use client";
+
+import useQuerySubmit from "../lib/useQuerySubmit";
 // Home.jsx - Enhanced Hero Section with More Content
 
 import { useState, useEffect, createContext, useRef } from 'react';
 import Navbar from '../components/Navbar';
 import ProductDetail from '../components/ProductDetail';
-import '../App.css';
 import Footer from '../components/Footer';
 import Chatbot from '../Routes/Chatbot';
 
 // Create context for product modal/sidebar
 export const UIContext = createContext();
 
-function Home() {
+function Home({ products, categories }) {
+  const submitQuery = useQuerySubmit("home");
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [counters, setCounters] = useState({ customers: 0, projects: 0, satisfaction: 0 });
@@ -28,6 +31,18 @@ function Home() {
     setTimeout(() => setSelectedProduct(null), 300);
     document.body.style.overflow = 'auto';
   };
+
+  const [particles, setParticles] = useState([]);
+  useEffect(() => {
+    setParticles(Array.from({ length: 25 }, () => ({
+      left: `${Math.random() * 100}%`,
+      top: `${Math.random() * 100}%`,
+      animationDelay: `${Math.random() * 10}s`,
+      width: `${Math.random() * 10 + 2}px`,
+      height: `${Math.random() * 10 + 2}px`,
+      opacity: Math.random() * 0.5 + 0.1
+    })));
+  }, []);
 
   // Close on escape key
   useEffect(() => {
@@ -98,375 +113,21 @@ function Home() {
     animateCounter();
   }, [isCounterVisible]);
 
-  const productsData = {
-    // ... (keep your existing productsData)
-    "voltage": [
-      {
-        "id": 1,
-        "name": "Single Phase Servo Voltage Stabilizer",
-        "category": "voltage",
-        "rating": 4.8,
-        "reviews": 234,
-        "capacity": "1 KVA – 150 KVA",
-        "warranty": "2-year with terms applied",
-        "efficiency": "96%",
-        "features": [
-          "Automatic voltage correction",
-          "Indoor installation",
-          "High & Low voltage cut-off",
-          "Bypass switch",
-          "Low maintenance",
-          "Precision voltage regulation",
-          "Reliable performance",
-          "Suitable for continuous operation"
-        ],
-        "description": "Best Electric Single Phase Servo Voltage Stabilizer is specially designed for continuous indoor use. It automatically maintains constant output voltage even when input voltage fluctuates.",
-        "longDescription": "Best Electric Single Phase Servo Voltage Stabilizer is specially designed for continuous indoor use. It automatically maintains constant output voltage even when input voltage fluctuates. It is suitable for residential, commercial and industrial applications requiring stable power supply.",
-        "images": [
-          "https://res.cloudinary.com/dvjpc8yfu/image/upload/v1783581054/file_000000007058720987094cd123eb0306_n895xj.png",
-          "https://images.unsplash.com/photo-1613665813446-82a78c468a1d?w=600"
-        ],
-        "badge": "Best Seller",
-        "specifications": {
-          "Capacity": "1 KVA – 150 KVA",
-          "Input Voltage": "140V – 270V AC",
-          "Output Voltage": "230V ±1%",
-          "Input Frequency": "50Hz ±10%",
-          "Output Frequency": "50Hz ±1%",
-          "Output Waveform": "Quasi Sine Wave",
-          "Cut-Off": "High & Low Output Side with Bypass"
-        }
-      },
-      {
-        "id": 2,
-        "name": "Three Phase Servo Voltage Stabilizer",
-        "category": "voltage",
-        "rating": 4.7,
-        "reviews": 189,
-        "capacity": "3 KVA – 2000 KVA",
-        "warranty": "2-year with terms applied",
-        "efficiency": "97%",
-        "features": [
-          "Three phase voltage correction",
-          "Heavy duty industrial design",
-          "High & Low voltage protection",
-          "Indoor installation",
-          "Continuous operation",
-          "Low maintenance"
-        ],
-        "description": "Designed for industrial applications, the Three Phase Servo Voltage Stabilizer automatically regulates fluctuating voltage and delivers balanced output for heavy electrical equipment.",
-        "longDescription": "Designed for industrial applications, the Three Phase Servo Voltage Stabilizer automatically regulates fluctuating voltage and delivers balanced output for heavy electrical equipment.",
-        "images": [
-          "https://5.imimg.com/data5/SELLER/Default/2023/9/345609079/LQ/GP/YT/934195/three-phase-servo-voltage-stabilizer-500x500.jpg"
-        ],
-        "badge": "Industrial",
-        "specifications": {
-          "Capacity": "3 KVA – 2000 KVA",
-          "Input Voltage": "300V – 470V AC",
-          "Output Voltage": "415V ±5%",
-          "Input Frequency": "50Hz ±10%",
-          "Output Frequency": "50Hz ±1%",
-          "Output Waveform": "Quasi Sine Wave",
-          "DC Voltage": "12V / 24V / 48V",
-          "Cut-Off": "High & Low Output Side with Bypass"
-        }
-      },
-      {
-        "id": 3,
-        "name": "Automatic Voltage Stabilizer",
-        "category": "voltage",
-        "rating": 4.5,
-        "reviews": 312,
-        "capacity": "1 KVA, 2 KVA, 3 KVA, 5 KVA, 7 KVA",
-        "warranty": "2-year with terms applied",
-        "efficiency": "92%",
-        "features": [
-          "Automatic voltage correction",
-          "Fast response",
-          "Compact design",
-          "Energy efficient",
-          "Low maintenance",
-          "Suitable for home & commercial use"
-        ],
-        "description": "Automatic Voltage Stabilizer maintains proper voltage for domestic and commercial appliances like refrigerators, televisions, air conditioners, pumps and lighting systems.",
-        "longDescription": "Automatic Voltage Stabilizer maintains proper voltage for domestic and commercial appliances like refrigerators, televisions, air conditioners, pumps and lighting systems.",
-        "images": [
-          "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8hf_v2sUO9USGUCAxcX6q8sHaMtzTbYJTTheZiGOlWg&s=10"
-        ],
-        "badge": "",
-        "specifications": {
-          "Capacity": "1 KVA, 2 KVA, 3 KVA, 5 KVA, 7 KVA",
-          "Input Voltage": "90V – 280V AC",
-          "Output Voltage": "200V – 240V ±10%",
-          "Input Frequency": "50Hz ±10%",
-          "Output Frequency": "50Hz ±1%",
-          "Output Waveform": "Sine Wave"
-        }
-      }
-    ],
-    "upssystems": [
-      {
-        "id": 4,
-        "name": "Online UPS System",
-        "category": "ups",
-        "rating": 4.9,
-        "reviews": 156,
-        "capacity": "1 KVA – 50 KVA",
-        "warranty": "2-year with terms applied",
-        "efficiency": "95%",
-        "features": [
-          "True Online Technology",
-          "Zero transfer time",
-          "Pure sine wave output",
-          "Battery charging system",
-          "Reliable backup",
-          "High efficiency"
-        ],
-        "description": "Best Electric Online UPS provides uninterrupted power with zero transfer time. It continuously supplies power through the inverter while charging batteries simultaneously.",
-        "longDescription": "Best Electric Online UPS provides uninterrupted power with zero transfer time. It continuously supplies power through the inverter while charging batteries simultaneously.",
-        "images": [
-          "https://ejq4r5ztkxr.exactdn.com/wp-content/uploads/2018/01/Line-Interactive-UPS.jpg"
-        ],
-        "badge": "Premium",
-        "specifications": {
-          "Capacity": "1 KVA – 50 KVA",
-          "Input Voltage": "180V – 270V AC",
-          "Output Voltage": "230V AC",
-          "Input Frequency": "50Hz ±10%",
-          "Output Frequency": "50Hz ±1%",
-          "Output Waveform": "Sine Wave",
-          "Backup Time": "10–30 Minutes",
-          "DC Voltage": "96V / 120V / 180V / 360V DC",
-          "Indicators": "Mains, Charging, UPS ON, Battery Low",
-          "Alarms": "Mains Fail, Battery Low"
-        }
-      },
-      {
-        "id": 5,
-        "name": "Offline UPS System",
-        "category": "ups",
-        "rating": 4.3,
-        "reviews": 423,
-        "capacity": "500VA, 800VA, 1250VA, 1600VA, 2000VA",
-        "warranty": "2-year with terms applied",
-        "efficiency": "88%",
-        "features": [
-          "Automatic battery switching",
-          "Fast transfer time",
-          "PWM & MOSFET Technology",
-          "Quasi sine wave output",
-          "Battery protection",
-          "Reliable backup"
-        ],
-        "description": "Offline UPS automatically switches to battery during power failure and protects equipment against voltage fluctuations.",
-        "longDescription": "Offline UPS automatically switches to battery during power failure and protects equipment against voltage fluctuations.",
-        "images": [
-          "https://5.imimg.com/data5/SELLER/Default/2024/7/438230904/AK/CL/EH/1747765/offline-ups-system-500x500.jpg"
-        ],
-        "badge": "",
-        "specifications": {
-          "Capacity": "500VA, 800VA, 1250VA, 1600VA, 2000VA",
-          "Input Voltage": "180V – 270V AC",
-          "Output Voltage": "220V – 240V AC",
-          "Input Frequency": "50Hz ±10%",
-          "Output Frequency": "50Hz ±1%",
-          "Transfer Time": "4 ms",
-          "Backup Time": "10–30 Minutes",
-          "Output Waveform": "Quasi Sine Wave",
-          "DC Voltage": "12V / 24V / 48V"
-        }
-      }
-    ],
-    "inverters": [
-      {
-        "id": 6,
-        "name": "Sine Wave Inverter",
-        "category": "inverters",
-        "rating": 4.6,
-        "reviews": 278,
-        "capacity": "300VA – 1000 KVA",
-        "warranty": "2-year with terms applied",
-        "efficiency": "90%",
-        "features": [
-          "PWM Technology",
-          "Constant Voltage & Current Charging",
-          "Fully Automatic",
-          "Low Maintenance",
-          "Silent Operation",
-          "Pollution Free",
-          "Indoor Installation",
-          "Auto Reset",
-          "Battery Protection",
-          "Overload Protection",
-          "Short Circuit Protection"
-        ],
-        "description": "Best Electric Sine Wave Inverter provides uninterrupted backup power for homes, hospitals and commercial establishments.",
-        "longDescription": "Best Electric Sine Wave Inverter provides uninterrupted backup power for homes, hospitals and commercial establishments. It converts DC power into AC power with automatic charging and overload protection.",
-        "images": [
-          "https://m.media-amazon.com/images/I/71aAeTd5jbL._AC_SL1500_.jpg"
-        ],
-        "badge": "Best Seller",
-        "specifications": {
-          "Capacity": "300VA – 1000 KVA",
-          "Input Voltage": "230V AC",
-          "Output Voltage": "230V AC",
-          "Input Frequency": "50Hz ±10%",
-          "Output Frequency": "50Hz ±1%",
-          "Output Waveform": "Quasi Sine Wave",
-          "Protections": "Battery Short Circuit, Overload, Low Battery, Over Charging",
-          "Indicators": "Low Battery, Charging, Overload, Charged, Inverter ON, Mains ON"
-        }
-      }
-    ],
-    "transformers": [
-      {
-        "id": 7,
-        "name": "Isolation Transformer",
-        "category": "transformers",
-        "rating": 4.7,
-        "reviews": 167,
-        "capacity": "1 KVA – 2000 KVA",
-        "warranty": "2-year with terms applied",
-        "efficiency": "98%",
-        "features": [
-          "Complete electrical isolation",
-          "Shock protection",
-          "Heavy-duty construction",
-          "Automatic operation",
-          "Low maintenance",
-          "Long service life"
-        ],
-        "description": "Isolation Transformers electrically isolate the power input from the output to protect sensitive equipment from electrical noise and shocks.",
-        "longDescription": "Isolation Transformers electrically isolate the power input from the output to protect sensitive equipment from electrical noise and shocks.",
-        "images": [
-          "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPARWu0q7HScRhMEtdfZhm1x-cwl0HhcuVHKpsCgKP3g&s"
-        ],
-        "badge": "",
-        "specifications": {
-          "Capacity": "1 KVA – 2000 KVA",
-          "Input Voltage": "230V AC",
-          "Output Voltage": "230V AC",
-          "Input Frequency": "50Hz ±10%",
-          "Output Frequency": "50Hz ±1%",
-          "Output Waveform": "Quasi Sine Wave"
-        }
-      }
-    ],
-    "powers": [
-      {
-        "id": 8,
-        "name": "Automatic Phase Sequence Corrector",
-        "category": "power",
-        "rating": 4.5,
-        "reviews": 134,
-        "capacity": "10 Amp – 1000 Amp",
-        "warranty": "2-year with terms applied",
-        "efficiency": "99%",
-        "features": [
-          "Automatic phase correction",
-          "Prevents motor damage",
-          "Suitable for lifts & motors",
-          "Industrial use",
-          "Reliable operation",
-          "Low maintenance"
-        ],
-        "description": "This device automatically corrects wrong phase sequence in three-phase supply, preventing equipment damage and reducing production downtime.",
-        "longDescription": "This device automatically corrects wrong phase sequence in three-phase supply, preventing equipment damage and reducing production downtime.",
-        "images": [
-          "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkRknKsrScIlVcKxp2KZfxG7qf2DenOtvYxY0TyAaDYPZoJedmnRfFdpyq&s=10"
-        ],
-        "badge": "Industrial",
-        "specifications": {
-          "Capacity": "10 Amp – 1000 Amp",
-          "Input Voltage": "340V – 480V AC",
-          "Output Voltage": "340V – 480V AC",
-          "Input Frequency": "50Hz ±10%",
-          "Output Frequency": "50Hz ±1%",
-          "Output Waveform": "Quasi Sine Wave"
-        }
-      },
-      {
-        "id": 9,
-        "name": "Automatic Phase & Neutral Balancing System",
-        "category": "power",
-        "rating": 4.9,
-        "reviews": 89,
-        "capacity": "415V, 3 Phase + Neutral, 4 Wire",
-        "warranty": "2-year with terms applied",
-        "efficiency": "95%",
-        "features": [
-          "Equalizes phase voltage",
-          "Reduces neutral current",
-          "Generates third phase if one phase fails",
-          "Prevents neutral failure hazards",
-          "Energy saving",
-          "Digital monitoring",
-          "Overload protection",
-          "Short circuit protection"
-        ],
-        "description": "The Automatic Phase & Neutral Balancing System improves power quality by balancing phase voltages, reducing neutral current and protecting sensitive electrical equipment.",
-        "longDescription": "The Automatic Phase & Neutral Balancing System improves power quality by balancing phase voltages, reducing neutral current and protecting sensitive electrical equipment.",
-        "images": [
-          "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-a6eYr-QPC_lFBWp3VL2yYBJgDbtZLdxBjEo18Bb-ZeJ8UMeKtd2ay6s&s=10"
-        ],
-        "badge": "Premium",
-        "specifications": {
-          "Input Supply": "415V, 3 Phase + Neutral, 4 Wire",
-          "Frequency": "50Hz ±5%",
-          "Working Principle": "Magnetic Symmetry",
-          "Phase Angle": "Maintains 120°",
-          "Neutral Protection": "Yes",
-          "Phase Equalization": "Reduces imbalance by 40–60%",
-          "Third Phase Generation": "Yes",
-          "Energy Saving": "Yes",
-          "Overload Protection": "MCCB/MCB",
-          "Neutral Current Protection": "Yes",
-          "Display": "Digital 7-Segment Auto Scanning (Voltage, Current & Frequency)",
-          "Cooling Type": "Oil Cooled (ONAN)",
-          "Oil Moisture Protection": "Silica Gel Breather"
-        }
-      }
-    ],
-    "batteries": [
-      {
-        "id": 10,
-        "name": "Battery Range",
-        "category": "batteries",
-        "rating": 4.4,
-        "reviews": 567,
-        "capacity": "12V 7Ah to 12V 200Ah",
-        "warranty": "2-year with terms applied",
-        "efficiency": "90%",
-        "features": [
-          "SMF Batteries",
-          "Tubular Batteries",
-          "Authorized dealer for Exide",
-          "Authorized dealer for Amaron",
-          "Deep discharge",
-          "Long life"
-        ],
-        "description": "Premium quality SMF and Tubular batteries for all UPS and inverter applications. Authorized dealer for Exide and Amaron.",
-        "longDescription": "Premium quality SMF and Tubular batteries for all UPS and inverter applications. Authorized dealer for Exide and Amaron. Available in voltage range 12V 7Ah to 12V 200Ah.",
-        "images": [
-          "https://res.cloudinary.com/dvjpc8yfu/image/upload/v1783581054/file_00000000489872078aaa960783ae1e3b_j3tba2.png"
-        ],
-        "badge": "",
-        "specifications": {
-          "Voltage Range": "12V 7Ah to 12V 200Ah",
-          "Types": "SMF Batteries, Tubular Batteries",
-          "Brands": "Exide, Amaron"
-        }
-      }
-    ]
-  };
-
-  const allProducts = [...productsData.voltage, ...productsData.upssystems, ...productsData.inverters, ...productsData.transformers, ...productsData.powers, ...productsData.batteries];
+  // ProductDetail expects no numeric price on the home page sidebar
+  const homeProducts = products.map(({ price, oldPrice, homeImage, ...p }) => {
+    const main = homeImage || p.image;
+    return {
+      ...p,
+      images: [main, ...p.images.filter((img) => img !== main)],
+      specifications: Object.fromEntries(p.fullSpecs.map((s) => [s.label, s.value])),
+    };
+  });
 
   return (
     <UIContext.Provider value={{ openProductDetail, selectedProduct, closeProductDetail }}>
       <div className="App">
         <Navbar />
-        <Chatbot />
+        <Chatbot products={products} />
 
         <main>
           {/* Enhanced Hero Section with More Content */}
@@ -481,15 +142,8 @@ function Home() {
 
             {/* Floating Particles */}
             <div className="particles">
-              {[...Array(25)].map((_, i) => (
-                <div key={i} className="particle" style={{
-                  left: `${Math.random() * 100}%`,
-                  top: `${Math.random() * 100}%`,
-                  animationDelay: `${Math.random() * 10}s`,
-                  width: `${Math.random() * 10 + 2}px`,
-                  height: `${Math.random() * 10 + 2}px`,
-                  opacity: Math.random() * 0.5 + 0.1
-                }}></div>
+              {particles.map((style, i) => (
+                <div key={i} className="particle" style={style}></div>
               ))}
             </div>
 
@@ -651,155 +305,36 @@ function Home() {
                 <p className="section-subtitle">Cutting-edge technology for all your energy needs</p>
               </div>
 
-              <div className="product-category">
-                <h3 className="category-title animate-on-scroll">⚡ Voltage Stabilizers</h3>
-                <div className="products-grid">
-                  {productsData.voltage.map(product => (
-                    <div key={product.id} className="product-card animate-on-scroll" onClick={() => openProductDetail(product)}>
-                      {product.badge && <span className="product-badge">{product.badge}</span>}
-                      <div className="product-img-placeholder" style={{ backgroundImage: `url(${product.images[0]})` }}></div>
-                      <div className="product-info">
-                        <div className="product-rating">
-                          <span>★</span> {product.rating} ({product.reviews} reviews)
+              {categories.map((category) => {
+                const items = homeProducts.filter((p) => p.category === category.key);
+                if (!items.length) return null;
+                return (
+                  <div className="product-category" key={category.key}>
+                    <h3 className="category-title animate-on-scroll">{category.homeTitle || category.name}</h3>
+                    <div className="products-grid">
+                      {items.map(product => (
+                        <div key={product.id} className="product-card animate-on-scroll" onClick={() => openProductDetail(product)}>
+                          {product.badge && <span className="product-badge">{product.badge}</span>}
+                          <div className="product-img-placeholder" style={{ backgroundImage: `url("${product.images[0]}")` }}></div>
+                          <div className="product-info">
+                            <div className="product-rating">
+                              <span>★</span> {product.rating} ({product.reviews} reviews)
+                            </div>
+                            <h4>{product.name}</h4>
+                            <p>{product.description}</p>
+                            <ul className="product-features">
+                              {product.features.slice(0, 2).map((f, i) => <li key={i}>{f}</li>)}
+                            </ul>
+                            <button className="view-details-btn" onClick={(e) => { e.stopPropagation(); openProductDetail(product); }}>
+                              View Details <span>→</span>
+                            </button>
+                          </div>
                         </div>
-                        <h4>{product.name}</h4>
-                        <p>{product.description}</p>
-                        <ul className="product-features">
-                          {product.features.slice(0, 2).map((f, i) => <li key={i}>{f}</li>)}
-                        </ul>
-                        <button className="view-details-btn" onClick={(e) => { e.stopPropagation(); openProductDetail(product); }}>
-                          View Details <span>→</span>
-                        </button>
-                      </div>
+                      ))}
                     </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="product-category">
-                <h3 className="category-title animate-on-scroll">🟦 UPS Systems</h3>
-                <div className="products-grid">
-                  {productsData.upssystems.map(product => (
-                    <div key={product.id} className="product-card animate-on-scroll" onClick={() => openProductDetail(product)}>
-                      {product.badge && <span className="product-badge">{product.badge}</span>}
-                      <div className="product-img-placeholder" style={{ backgroundImage: `url(${product.images[0]})` }}></div>
-                      <div className="product-info">
-                        <div className="product-rating">
-                          <span>★</span> {product.rating} ({product.reviews} reviews)
-                        </div>
-                        <h4>{product.name}</h4>
-                        <p>{product.description}</p>
-                        <ul className="product-features">
-                          {product.features.slice(0, 2).map((f, i) => <li key={i}>{f}</li>)}
-                        </ul>
-                        <button className="view-details-btn" onClick={(e) => { e.stopPropagation(); openProductDetail(product); }}>
-                          View Details <span>→</span>
-                        </button>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="product-category">
-                <h3 className="category-title animate-on-scroll">🔼 Inverters</h3>
-                <div className="products-grid">
-                  {productsData.inverters.map(product => (
-                    <div key={product.id} className="product-card animate-on-scroll" onClick={() => openProductDetail(product)}>
-                      {product.badge && <span className="product-badge">{product.badge}</span>}
-                      <div className="product-img-placeholder" style={{ backgroundImage: `url(${product.images[0]})` }}></div>
-                      <div className="product-info">
-                        <div className="product-rating">
-                          <span>★</span> {product.rating} ({product.reviews} reviews)
-                        </div>
-                        <h4>{product.name}</h4>
-                        <p>{product.description}</p>
-                        <ul className="product-features">
-                          {product.features.slice(0, 2).map((f, i) => <li key={i}>{f}</li>)}
-                        </ul>
-                        <button className="view-details-btn" onClick={(e) => { e.stopPropagation(); openProductDetail(product); }}>
-                          View Details <span>→</span>
-                        </button>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="product-category">
-                <h3 className="category-title animate-on-scroll">⚡ Transformers</h3>
-                <div className="products-grid">
-                  {productsData.transformers.map(product => (
-                    <div key={product.id} className="product-card animate-on-scroll" onClick={() => openProductDetail(product)}>
-                      {product.badge && <span className="product-badge">{product.badge}</span>}
-                      <div className="product-img-placeholder" style={{ backgroundImage: `url(${product.images[0]})` }}></div>
-                      <div className="product-info">
-                        <div className="product-rating">
-                          <span>★</span> {product.rating} ({product.reviews} reviews)
-                        </div>
-                        <h4>{product.name}</h4>
-                        <p>{product.description}</p>
-                        <ul className="product-features">
-                          {product.features.slice(0, 2).map((f, i) => <li key={i}>{f}</li>)}
-                        </ul>
-                        <button className="view-details-btn" onClick={(e) => { e.stopPropagation(); openProductDetail(product); }}>
-                          View Details <span>→</span>
-                        </button>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="product-category">
-                <h3 className="category-title animate-on-scroll">⚡ Power Management Systems</h3>
-                <div className="products-grid">
-                  {productsData.powers.map(product => (
-                    <div key={product.id} className="product-card animate-on-scroll" onClick={() => openProductDetail(product)}>
-                      {product.badge && <span className="product-badge">{product.badge}</span>}
-                      <div className="product-img-placeholder" style={{ backgroundImage: `url(${product.images[0]})` }}></div>
-                      <div className="product-info">
-                        <div className="product-rating">
-                          <span>★</span> {product.rating} ({product.reviews} reviews)
-                        </div>
-                        <h4>{product.name}</h4>
-                        <p>{product.description}</p>
-                        <ul className="product-features">
-                          {product.features.slice(0, 2).map((f, i) => <li key={i}>{f}</li>)}
-                        </ul>
-                        <button className="view-details-btn" onClick={(e) => { e.stopPropagation(); openProductDetail(product); }}>
-                          View Details <span>→</span>
-                        </button>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="product-category">
-                <h3 className="category-title animate-on-scroll">⚡ Batteries</h3>
-                <div className="products-grid">
-                  {productsData.batteries.map(product => (
-                    <div key={product.id} className="product-card animate-on-scroll" onClick={() => openProductDetail(product)}>
-                      {product.badge && <span className="product-badge">{product.badge}</span>}
-                      <div className="product-img-placeholder" style={{ backgroundImage: `url(${product.images[0]})` }}></div>
-                      <div className="product-info">
-                        <div className="product-rating">
-                          <span>★</span> {product.rating} ({product.reviews} reviews)
-                        </div>
-                        <h4>{product.name}</h4>
-                        <p>{product.description}</p>
-                        <ul className="product-features">
-                          {product.features.slice(0, 2).map((f, i) => <li key={i}>{f}</li>)}
-                        </ul>
-                        <button className="view-details-btn" onClick={(e) => { e.stopPropagation(); openProductDetail(product); }}>
-                          View Details <span>→</span>
-                        </button>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
+                  </div>
+                );
+              })}
             </div>
           </section>
 
@@ -977,26 +512,10 @@ function Home() {
                 </div>
                 <form
                   className="contact-form"
-                  action="https://formsubmit.co/io.sachinruhela@gmail.com"
-                  method="POST"
+                  onSubmit={submitQuery}
                 >
-                  <input
-                    type="hidden"
-                    name="_subject"
-                    value="New Contact Form Submission - Berc Group"
-                  />
 
-                  <input
-                    type="hidden"
-                    name="_captcha"
-                    value="false"
-                  />
 
-                  <input
-                    type="hidden"
-                    name="_next"
-                    value="https://www.bercgroup.in/thankyou"
-                  />
 
                   <input
                     type="text"

@@ -1,16 +1,34 @@
-# React + Vite
+# Berc Group website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Next.js (App Router) website with an admin panel.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+cp .env.example .env.local   # then set ADMIN_PASSWORD
+npm run dev
+```
 
-## React Compiler
+- Website: http://localhost:3000
+- Admin panel: http://localhost:3000/admin
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Without `MONGODB_URI` data is saved in `data/db.json` (local only).
 
-## Expanding the ESLint configuration
+## Deploy (Vercel)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. Create a free MongoDB Atlas cluster and copy its connection string.
+2. In Vercel → Project → Settings → Environment Variables add `ADMIN_PASSWORD` and `MONGODB_URI`.
+3. Deploy. On the first request the database is filled from `data/seed.json`.
+
+## API
+
+| Method | Route | Access |
+| --- | --- | --- |
+| GET | `/api/products`, `/api/products/:id` | public (hidden products only for admin) |
+| POST, PUT, DELETE | `/api/products`, `/api/products/:id` | admin |
+| GET | `/api/categories` | public |
+| POST, PUT, DELETE | `/api/categories`, `/api/categories/:key` | admin |
+| POST | `/api/queries` | public (website forms) |
+| GET, PATCH, DELETE | `/api/queries`, `/api/queries/:id` | admin |
+| POST | `/api/admin/login`, `/api/admin/logout` | public |

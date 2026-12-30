@@ -1,7 +1,8 @@
-import { Link } from "react-router-dom";
+"use client";
+
+import Link from "next/link";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
-import "./ThankYou.css";
 
 function ThankYou() {
   return (
@@ -26,11 +27,11 @@ function ThankYou() {
         </div>
 
         <div className="btn-group">
-          <Link to="/" className="primary-btn">
+          <Link href="/" className="primary-btn">
             Back to Home
           </Link>
 
-          <Link to="/" className="secondary-btn">
+          <Link href="/" className="secondary-btn">
             View Products
           </Link>
         </div>

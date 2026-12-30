@@ -1,8 +1,11 @@
+"use client";
+
+import useQuerySubmit from "../lib/useQuerySubmit";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
-import "./Support.css";
 
 function Support() {
+  const submitQuery = useQuerySubmit("support");
   return (
     <>
       <Navbar />
@@ -291,22 +294,10 @@ function Support() {
             <div className="support-contact-form">
               <form
                 className="support-contact"
-                action="https://formsubmit.co/io.sachinruhela@gmail.com"
-                method="POST"
+                onSubmit={submitQuery}
               >
-                <input
-                  type="hidden"
-                  name="_subject"
-                  value="New Support Request - Berc Group"
-                />
 
-                <input type="hidden" name="_captcha" value="false" />
 
-                <input
-                  type="hidden"
-                  name="_next"
-                  value="https://www.bercgroup.in/thankyou"
-                />
 
                 <div className="support-container">
                   <h2>Get In Touch</h2>

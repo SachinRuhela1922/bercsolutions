@@ -1,7 +1,8 @@
+"use client";
+
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
 import { useEffect, useRef, useState } from "react";
-import "./About.css";
 
 function About() {
   const [counts, setCounts] = useState({ 

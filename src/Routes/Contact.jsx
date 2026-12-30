@@ -1,8 +1,11 @@
+"use client";
+
+import useQuerySubmit from "../lib/useQuerySubmit";
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
-import "./Contact.css";
 
 function Contact() {
+  const submitQuery = useQuerySubmit("contact");
   return (
     <>
       <Navbar />
@@ -71,24 +74,11 @@ function Contact() {
 
                 <form
                   className="contact-form"
-                  action="https://formsubmit.co/io.sachinruhela@gmail.com"
-                  method="POST"
+                  onSubmit={submitQuery}
                 >
                   {/* Hidden Fields */}
-                  <input
-                    type="hidden"
-                    name="_subject"
-                    value="New Contact Form Submission - Berc Group"
-                  />
 
-                  <input type="hidden" name="_captcha" value="false" />
 
-                  {/* Optional: Redirect after submit */}
-                  <input
-                    type="hidden"
-                    name="_next"
-                    value="https://www.bercgroup.in/thankyou"
-                  />
 
                   <div className="contact-form-row">
                     <div className="contact-form-field">

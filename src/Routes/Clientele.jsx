@@ -1,6 +1,7 @@
+"use client";
+
 import Footer from "../components/Footer";
 import Navbar from "../components/Navbar";
-import "./Clientele.css";
 
 function Clientele() {
   return (

@@ -1,3 +1,5 @@
+"use client";
+
 import React, {
   useState,
   useEffect,
@@ -5,7 +7,6 @@ import React, {
   useCallback,
   useMemo,
 } from "react";
-import "./ChatBot.css";
 
 
 const knowledgeBase = {
@@ -19,322 +20,9 @@ const knowledgeBase = {
     hours: "Monday to Saturday, 9:00 AM – 6:00 PM",
   },
 
-  products: [
-    {
-      id: "p1",
-      name: "Single Phase Servo Voltage Stabilizer",
-      description:
-        "Specially designed for continuous indoor use, this Single Phase Servo Voltage Stabilizer automatically maintains constant output voltage even when input voltage fluctuates. Suitable for residential, commercial and industrial applications requiring stable power supply.",
-      features: [
-        "Automatic voltage correction",
-        "Indoor installation",
-        "High & Low voltage cut-off",
-        "Bypass switch",
-        "Low maintenance",
-        "Precision voltage regulation",
-        "Reliable performance",
-        "Suitable for continuous operation",
-      ],
-      specs: {
-        Capacity: "1 KVA – 150 KVA",
-        "Input Voltage": "140V – 270V AC",
-        "Output Voltage": "230V ±1%",
-        "Input Frequency": "50Hz ±10%",
-        "Output Frequency": "50Hz ±1%",
-        "Output Waveform": "Quasi Sine Wave",
-        "Cut-Off": "High & Low Output Side with Bypass",
-      },
-      keywords: [
-        "single phase servo stabilizer",
-        "single phase stabilizer",
-        "servo stabilizer",
-        "voltage stabilizer",
-        "1 kva",
-        "150 kva",
-        "indoor stabilizer",
-        "bypass switch",
-      ],
-    },
-    {
-      id: "p2",
-      name: "Three Phase Servo Voltage Stabilizer",
-      description:
-        "Designed for industrial applications, the Three Phase Servo Voltage Stabilizer automatically regulates fluctuating voltage and delivers balanced output for heavy electrical equipment.",
-      features: [
-        "Three phase voltage correction",
-        "Heavy duty industrial design",
-        "High & Low voltage protection",
-        "Indoor installation",
-        "Continuous operation",
-        "Low maintenance",
-      ],
-      specs: {
-        Capacity: "3 KVA – 2000 KVA",
-        "Input Voltage": "300V – 470V AC",
-        "Output Voltage": "415V ±5%",
-        "Input Frequency": "50Hz ±10%",
-        "Output Frequency": "50Hz ±1%",
-        "Output Waveform": "Quasi Sine Wave",
-        "DC Voltage": "12V / 24V / 48V",
-        "Cut-Off": "High & Low Output Side with Bypass",
-      },
-      keywords: [
-        "three phase servo stabilizer",
-        "3 phase stabilizer",
-        "industrial stabilizer",
-        "heavy duty stabilizer",
-        "3 kva",
-        "2000 kva",
-      ],
-    },
-    {
-      id: "p3",
-      name: "Automatic Voltage Stabilizer",
-      description:
-        "Maintains proper voltage for domestic and commercial appliances like refrigerators, televisions, air conditioners, pumps and lighting systems.",
-      features: [
-        "Automatic voltage correction",
-        "Fast response",
-        "Compact design",
-        "Energy efficient",
-        "Low maintenance",
-        "Suitable for home & commercial use",
-      ],
-      specs: {
-        Capacity: "1 KVA, 2 KVA, 3 KVA, 5 KVA, 7 KVA",
-        "Input Voltage": "90V – 280V AC",
-        "Output Voltage": "200V – 240V ±10%",
-        "Input Frequency": "50Hz ±10%",
-        "Output Frequency": "50Hz ±1%",
-        "Output Waveform": "Sine Wave",
-      },
-      keywords: [
-        "automatic voltage stabilizer",
-        "home stabilizer",
-        "domestic stabilizer",
-        "ac stabilizer",
-        "refrigerator stabilizer",
-        "compact stabilizer",
-      ],
-    },
-    {
-      id: "p4",
-      name: "Online UPS System",
-      description:
-        "Best Electric Online UPS provides uninterrupted power with zero transfer time. It continuously supplies power through the inverter while charging batteries simultaneously.",
-      features: [
-        "True Online Technology",
-        "Zero transfer time",
-        "Pure sine wave output",
-        "Battery charging system",
-        "Reliable backup",
-        "High efficiency",
-      ],
-      specs: {
-        Capacity: "1 KVA – 50 KVA",
-        "Input Voltage": "180V – 270V AC",
-        "Output Voltage": "230V AC",
-        "Input Frequency": "50Hz ±10%",
-        "Output Frequency": "50Hz ±1%",
-        "Output Waveform": "Sine Wave",
-        "Backup Time": "10–30 Minutes",
-        "DC Voltage": "96V / 120V / 180V / 360V DC",
-        Indicators: "Mains, Charging, UPS ON, Battery Low",
-        Alarms: "Mains Fail, Battery Low",
-      },
-      keywords: [
-        "online ups",
-        "ups system",
-        "true online ups",
-        "zero transfer time",
-        "pure sine wave ups",
-      ],
-    },
-    {
-      id: "p5",
-      name: "Offline UPS System",
-      description:
-        "Offline UPS automatically switches to battery during power failure and protects equipment against voltage fluctuations.",
-      features: [
-        "Automatic battery switching",
-        "Fast transfer time",
-        "PWM & MOSFET Technology",
-        "Quasi sine wave output",
-        "Battery protection",
-        "Reliable backup",
-      ],
-      specs: {
-        Capacity: "500VA, 800VA, 1250VA, 1600VA, 2000VA",
-        "Input Voltage": "180V – 270V AC",
-        "Output Voltage": "220V – 240V AC",
-        "Input Frequency": "50Hz ±10%",
-        "Output Frequency": "50Hz ±1%",
-        "Transfer Time": "4 ms",
-        "Backup Time": "10–30 Minutes",
-        "Output Waveform": "Quasi Sine Wave",
-        "DC Voltage": "12V / 24V / 48V",
-      },
-      keywords: [
-        "offline ups",
-        "ups system",
-        "battery backup",
-        "pwm mosfet ups",
-        "power failure backup",
-      ],
-    },
-    {
-      id: "p6",
-      name: "Isolation Transformer",
-      description:
-        "Isolation Transformers electrically isolate the power input from the output to protect sensitive equipment from electrical noise and shocks.",
-      features: [
-        "Complete electrical isolation",
-        "Shock protection",
-        "Heavy-duty construction",
-        "Automatic operation",
-        "Low maintenance",
-        "Long service life",
-      ],
-      specs: {
-        Capacity: "1 KVA – 2000 KVA",
-        "Input Voltage": "230V AC",
-        "Output Voltage": "230V AC",
-        "Input Frequency": "50Hz ±10%",
-        "Output Frequency": "50Hz ±1%",
-        "Output Waveform": "Quasi Sine Wave",
-      },
-      keywords: [
-        "isolation transformer",
-        "shock protection transformer",
-        "electrical isolation",
-        "sensitive equipment protection",
-      ],
-    },
-    {
-      id: "p7",
-      name: "Automatic Phase Sequence Corrector",
-      description:
-        "This device automatically corrects wrong phase sequence in three-phase supply, preventing equipment damage and reducing production downtime.",
-      features: [
-        "Automatic phase correction",
-        "Prevents motor damage",
-        "Suitable for lifts & motors",
-        "Industrial use",
-        "Reliable operation",
-        "Low maintenance",
-      ],
-      specs: {
-        Capacity: "10 Amp – 1000 Amp",
-        "Input Voltage": "340V – 480V AC",
-        "Output Voltage": "340V – 480V AC",
-        "Input Frequency": "50Hz ±10%",
-        "Output Frequency": "50Hz ±1%",
-        "Output Waveform": "Quasi Sine Wave",
-      },
-      keywords: [
-        "phase sequence corrector",
-        "phase correction",
-        "wrong phase sequence",
-        "motor protection",
-        "lift protection",
-      ],
-    },
-    {
-      id: "p8",
-      name: "Automatic Phase & Neutral Balancing System",
-      description:
-        "The Automatic Phase & Neutral Balancing System improves power quality by balancing phase voltages, reducing neutral current and protecting sensitive electrical equipment.",
-      features: [
-        "Equalizes phase voltage",
-        "Reduces neutral current",
-        "Generates third phase if one phase fails",
-        "Prevents neutral failure hazards",
-        "Energy saving",
-        "Digital monitoring",
-        "Overload protection",
-        "Short circuit protection",
-      ],
-      specs: {
-        "Input Supply": "415V, 3 Phase + Neutral, 4 Wire",
-        Frequency: "50Hz ±5%",
-        "Working Principle": "Magnetic Symmetry",
-        "Phase Angle": "Maintains 120°",
-        "Neutral Protection": "Yes",
-        "Phase Equalization": "Reduces imbalance by 40–60%",
-        "Third Phase Generation": "Yes",
-        "Energy Saving": "Yes",
-        "Overload Protection": "MCCB/MCB",
-        "Neutral Current Protection": "Yes",
-        Display: "Digital 7-Segment Auto Scanning (Voltage, Current & Frequency)",
-        "Cooling Type": "Oil Cooled (ONAN)",
-        "Oil Moisture Protection": "Silica Gel Breather",
-      },
-      keywords: [
-        "phase neutral balancing",
-        "phase balancing system",
-        "neutral current reduction",
-        "power quality system",
-        "third phase generation",
-      ],
-    },
-    {
-      id: "p9",
-      name: "Sine Wave Inverter",
-      description:
-        "Best Electric Sine Wave Inverter provides uninterrupted backup power for homes, hospitals and commercial establishments. It converts DC power into AC power with automatic charging and overload protection.",
-      features: [
-        "PWM Technology",
-        "Constant Voltage & Current Charging",
-        "Fully Automatic",
-        "Low Maintenance",
-        "Silent Operation",
-        "Pollution Free",
-        "Indoor Installation",
-        "Auto Reset",
-        "Battery Protection",
-        "Overload Protection",
-        "Short Circuit Protection",
-      ],
-      specs: {
-        Capacity:
-          "300VA – 1000 KVA (Brochure overview lists 300VA–10KVA while the technical table lists 1KVA–1000KVA; please verify the correct range before publishing.)",
-        "Input Voltage": "230V AC",
-        "Output Voltage": "230V AC",
-        "Input Frequency": "50Hz ±10%",
-        "Output Frequency": "50Hz ±1%",
-        "Output Waveform": "Quasi Sine Wave",
-        Protection:
-          "Battery Short Circuit, Overload, Low Battery, Over Charging Protection",
-        Indicators: "Low Battery, Charging, Overload, Charged, Inverter ON, Mains ON",
-      },
-      keywords: [
-        "sine wave inverter",
-        "home inverter",
-        "hospital inverter",
-        "backup power inverter",
-        "pwm inverter",
-      ],
-    },
-  ],
+  products: [],
 
-  // Battery accessories — sold alongside the inverters/UPS, not separately manufactured.
-  accessories: [
-    {
-      id: "a1",
-      name: "Batteries (SMF & Tubular)",
-      description:
-        "Best Electric offers SMF and Tubular batteries ranging from 12V 7Ah to 12V 200Ah, and is an authorized dealer for Exide and Amaron batteries.",
-      keywords: [
-        "battery",
-        "batteries",
-        "smf battery",
-        "tubular battery",
-        "exide",
-        "amaron",
-        "battery dealer",
-      ],
-    },
-  ],
+  accessories: [],
 
   services: [],
 
@@ -817,7 +505,7 @@ function SuggestionChip({ label, onClick }) {
 /* ----------------------------------------------------------------------------
  * 7. MAIN CHATBOT COMPONENT
  * -------------------------------------------------------------------------- */
-export default function ChatBot() {
+export default function ChatBot({ products = [] }) {
   const [isOpen, setIsOpen] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
   const [messages, setMessages] = useState([]);
@@ -830,7 +518,17 @@ export default function ChatBot() {
   const chatWindowRef = useRef(null);
 
   // Build the search index once — it never changes during the component's life.
-  const searchIndex = useMemo(() => buildSearchIndex(knowledgeBase), []);
+  const searchIndex = useMemo(() => buildSearchIndex({
+    ...knowledgeBase,
+    products: products.map((p) => ({
+      id: p.id,
+      name: p.name,
+      description: p.description,
+      features: p.features,
+      specs: Object.fromEntries(p.fullSpecs.map((s) => [s.label, s.value])),
+      keywords: p.keywords,
+    })),
+  }), [products]);
 
   const suggestionChips = ["Products", "Batteries", "Contact", "Address"];
 
